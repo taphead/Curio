@@ -1,0 +1,32 @@
+<main class="page">
+  <header class="header">
+    <div>
+      <h1>Catalogue</h1>
+      <p class="subtitle">
+        {{ artworkService.totalCount() }} total • {{ artworkService.seenCount() }} seen •
+        {{ artworkService.wishlistCount() }} wishlist
+      </p>
+    </div>
+  </header>
+
+  <app-filter-bar
+    [searchQuery]="searchQuery()"
+    [selectedMovement]="selectedMovement()"
+    [resultCount]="filteredArtworks().length"
+    (searchChange)="searchQuery.set($event)"
+    (movementChange)="selectedMovement.set($event)"
+  />
+
+  @if (filteredArtworks().length > 0) {
+    <section class="grid">
+      @for (artwork of filteredArtworks(); track artwork.id) {
+        <app-artwork-card [artwork]="artwork" />
+      }
+    </section>
+  } @else {
+    <div class="empty">
+      <p>No artworks match your current search or movement filter.</p>
+      <button type="button" (click)="resetFilters()">Reset filters</button>
+    </div>
+  }
+</main>

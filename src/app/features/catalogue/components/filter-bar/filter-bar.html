@@ -1,0 +1,25 @@
+<section class="filter-bar">
+  <div class="search-row">
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search by title, artist, or museum..."
+      [value]="searchQuery()"
+      (input)="onSearchInput($event)"
+    />
+    <span class="count">{{ resultCount() }} {{ resultCount() === 1 ? 'work' : 'works' }}</span>
+  </div>
+
+  <div class="chips" role="group" aria-label="Filter by art movement">
+    @for (movement of movements; track movement) {
+      <button
+        type="button"
+        class="chip"
+        [class.active]="selectedMovement() === movement"
+        (click)="movementChange.emit(movement)"
+      >
+        {{ movement }}
+      </button>
+    }
+  </div>
+</section>

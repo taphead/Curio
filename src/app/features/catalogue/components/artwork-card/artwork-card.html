@@ -1,0 +1,23 @@
+<a class="card" [routerLink]="['/catalogue', artwork().id]">
+  <div class="frame">
+    @if (artwork().imageUrl) {
+      <img [src]="artwork().imageUrl" [alt]="artwork().title" />
+    } @else {
+      <div class="placeholder">
+        <span class="movement-label">{{ artwork().movement }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="body">
+    <h3 class="title">{{ artwork().title }}</h3>
+    <p class="meta">{{ artwork().artist }} • {{ artwork().year }}</p>
+
+    <div class="footer">
+      <app-status-badge [status]="artwork().status" />
+      <span class="stars" [attr.aria-label]="'Rated ' + artwork().rating + ' out of 5'">
+        {{ stars() }}
+      </span>
+    </div>
+  </div>
+</a>

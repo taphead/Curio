@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CatalogueList } from './features/catalogue/pages/catalogue-list/catalogue-list';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [CatalogueList],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  // styleUrl: './app.css',
+  template: `<app-catalogue-list />`,
 })
 export class App {
   protected readonly title = signal('Curio');

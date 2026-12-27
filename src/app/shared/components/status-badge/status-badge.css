@@ -1,0 +1,18 @@
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid #d4cfc5;
+  background: #f4f1ea;
+  color: #5c5549;
+}
+
+.badge.seen {
+  border-color: #2f5d50;
+  background: #eaf3f0;
+  color: #2f5d50;
+}
