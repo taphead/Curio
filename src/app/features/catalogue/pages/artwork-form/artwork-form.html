@@ -1,0 +1,121 @@
+<main class="page">
+  <a [routerLink]="isEditMode() ? ['/catalogue', id()] : ['/catalogue']" class="back-link">
+    ← {{ isEditMode() ? 'Back to Artwork' : 'Back to Catalogue' }}
+  </a>
+
+  <section class="form-card">
+    <h1>{{ isEditMode() ? 'Edit Artwork' : 'Add Artwork' }}</h1>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="field">
+        <label for="title">Title *</label>
+        <input id="title" type="text" formControlName="title" placeholder="e.g. The Starry Night" />
+        @if (showError('title')) {
+          <small class="error">Please enter a title (at least 2 characters).</small>
+        }
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="artist">Artist *</label>
+          <input
+            id="artist"
+            type="text"
+            formControlName="artist"
+            placeholder="e.g. Vincent van Gogh"
+          />
+          @if (showError('artist')) {
+            <small class="error">Please enter the artist's name.</small>
+          }
+        </div>
+
+        <div class="field year-field">
+          <label for="year">Year *</label>
+          <input id="year" type="number" formControlName="year" />
+          @if (showError('year')) {
+            <small class="error">Enter a year between 1 and {{ currentYear }}.</small>
+          }
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="movement">Movement *</label>
+          <select id="movement" formControlName="movement">
+            @for (movement of movements; track movement) {
+              <option [value]="movement">{{ movement }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="museum">Museum / Location *</label>
+          <input
+            id="museum"
+            type="text"
+            formControlName="museum"
+            placeholder="e.g. MoMA, New York"
+          />
+          @if (showError('museum')) {
+            <small class="error">Please enter a museum or location.</small>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="imageUrl">Image URL <span class="optional">(optional)</span></label>
+        <input id="imageUrl" type="url" formControlName="imageUrl" placeholder="https://..." />
+        @if (showError('imageUrl')) {
+          <small class="error">URL must start with http:// or https://</small>
+        }
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Status</label>
+          <div class="status-group">
+            <label class="radio-pill">
+              <input type="radio" value="wishlist" formControlName="status" />
+              <span>Wishlist</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" value="seen" formControlName="status" />
+              <span>Seen</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field year-field">
+          <label for="rating">Rating (0–5)</label>
+          <select id="rating" formControlName="rating">
+            <option [ngValue]="0">Unrated</option>
+            <option [ngValue]="1">1 ★</option>
+            <option [ngValue]="2">2 ★★</option>
+            <option [ngValue]="3">3 ★★★</option>
+            <option [ngValue]="4">4 ★★★★</option>
+            <option [ngValue]="5">5 ★★★★★</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notes">Curatorial &amp; Personal Notes</label>
+        <textarea
+          id="notes"
+          rows="4"
+          formControlName="notes"
+          placeholder="Thoughts on composition, brushwork, or viewing experience..."
+        ></textarea>
+      </div>
+
+      <div class="actions">
+        <a [routerLink]="isEditMode() ? ['/catalogue', id()] : ['/catalogue']" class="btn">
+          Cancel
+        </a>
+        <button type="submit" class="btn primary">
+          {{ isEditMode() ? 'Save Changes' : 'Add to Catalogue' }}
+        </button>
+      </div>
+    </form>
+  </section>
+</main>

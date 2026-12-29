@@ -1,0 +1,56 @@
+<main class="page">
+  <div class="top-bar">
+    <a routerLink="/catalogue" class="back-link">← Back to Catalogue</a>
+
+    @if (artwork(); as art) {
+      <div class="actions">
+        <a [routerLink]="['/catalogue', art.id, 'edit']" class="btn">Edit</a>
+        <button type="button" class="btn danger" (click)="onDelete()">Delete</button>
+      </div>
+    }
+  </div>
+
+  @if (artwork(); as art) {
+    <article class="placard">
+      <div class="media">
+        @if (art.imageUrl) {
+          <img [src]="art.imageUrl" [alt]="art.title" />
+        } @else {
+          <div class="placeholder">
+            <span>{{ art.movement }}</span>
+          </div>
+        }
+      </div>
+
+      <section class="details">
+        <h1 class="title">{{ art.title }}</h1>
+        <p class="artist">{{ art.artist }}, {{ art.year }}</p>
+
+        <dl class="meta-grid">
+          <dt>Movement</dt>
+          <dd>{{ art.movement }}</dd>
+
+          <dt>Location</dt>
+          <dd>{{ art.museum }}</dd>
+
+          <dt>Status</dt>
+          <dd><app-status-badge [status]="art.status" /></dd>
+
+          <dt>Rating</dt>
+          <dd class="stars">{{ stars() }}</dd>
+        </dl>
+
+        <div class="notes">
+          <h2>Curatorial &amp; Personal Notes</h2>
+          <p>{{ art.notes || 'No notes recorded yet.' }}</p>
+        </div>
+      </section>
+    </article>
+  } @else {
+    <div class="not-found">
+      <h2>Artwork not found</h2>
+      <p>This entry may have been removed or the link is invalid.</p>
+      <a routerLink="/catalogue" class="btn">Return to Catalogue</a>
+    </div>
+  }
+</main>

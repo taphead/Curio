@@ -1,0 +1,160 @@
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: #5c5549;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.back-link:hover {
+  color: #1f1c18;
+  text-decoration: underline;
+}
+
+.form-card {
+  background: #ffffff;
+  border: 1px solid #e5e0d5;
+  border-radius: 6px;
+  padding: 2rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.field {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.year-field {
+  flex: 0 0 140px;
+  min-width: 120px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3d382f;
+}
+
+.optional {
+  font-weight: 400;
+  color: #8a8275;
+}
+
+input[type='text'],
+input[type='number'],
+input[type='url'],
+select,
+textarea {
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  border: 1px solid #d8d2c7;
+  border-radius: 4px;
+  background: #faf9f6;
+  color: #1f1c18;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #2f5d50;
+  outline-offset: 1px;
+  background: #ffffff;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.status-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.radio-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d8d2c7;
+  border-radius: 4px;
+  background: #faf9f6;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.radio-pill:has(input:checked) {
+  background: #1f1c18;
+  border-color: #1f1c18;
+  color: #faf9f6;
+}
+
+.radio-pill input {
+  accent-color: #faf9f6;
+}
+
+.error {
+  color: #8f2d2d;
+  font-size: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #eeeae0;
+}
+
+.btn {
+  padding: 0.55rem 1.1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  border: 1px solid #d8d2c7;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1f1c18;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #1f1c18;
+  border-color: #1f1c18;
+  color: #faf9f6;
+  font-weight: 500;
+}
+
+.btn.primary:hover {
+  background: #332e27;
+}
