@@ -2,9 +2,11 @@ import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { StatusBadge } from '../../../../shared/components/status-badge/status-badge';
 import { ArtworkService } from '../../../../core/services/artwork.service';
+import { DatePipe } from '@angular/common';
+import { StarRatingPipe } from '../../../../shared/pipes/star-rating-pipe';
 
 @Component({
-  imports: [RouterLink, StatusBadge],
+  imports: [RouterLink, StatusBadge, DatePipe, StarRatingPipe],
   selector: 'app-artwork-detail',
   styleUrl: './artwork-detail.css',
   templateUrl: './artwork-detail.html',
@@ -19,10 +21,10 @@ export class ArtworkDetail {
   // Reactively looks up the artwork whenever id() or the service list changes
   protected readonly artwork = computed(() => this.artworkService.getById(this.id()));
 
-  protected readonly stars = computed(() => {
-    const rating = this.artwork()?.rating ?? 0;
-    return '★'.repeat(rating) + '☆'.repeat(5 - rating);
-  });
+  // protected readonly stars = computed(() => {
+  //   const rating = this.artwork()?.rating ?? 0;
+  //   return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+  // });
 
   protected onDelete(): void {
     const current = this.artwork();

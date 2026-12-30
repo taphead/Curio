@@ -37,7 +37,10 @@
           <dd><app-status-badge [status]="art.status" /></dd>
 
           <dt>Rating</dt>
-          <dd class="stars">{{ stars() }}</dd>
+          <dd class="stars">{{ art.rating | starRating }}</dd>
+
+          <dt>Added</dt>
+          <dd class="date-added">{{ art.createdAt | date:'mediumDate' }}</dd>
         </dl>
 
         <div class="notes">

@@ -16,7 +16,7 @@
     <div class="footer">
       <app-status-badge [status]="artwork().status" />
       <span class="stars" [attr.aria-label]="'Rated ' + artwork().rating + ' out of 5'">
-        {{ stars() }}
+        {{ artwork().rating | starRating }}
       </span>
     </div>
   </div>

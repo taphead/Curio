@@ -142,6 +142,11 @@ dd {
   letter-spacing: 0.08em;
 }
 
+.date-added {
+  color: #6b6459;
+  font-size: 0.9rem;
+}
+
 .notes {
   margin-top: 1.5rem;
 }
